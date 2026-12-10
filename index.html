@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mon mémo SQL</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--fond);
+            color: var(--texte);
+            font: var(--size)/1.6 var(--font), sans-serif
+        }
+
+        header,
+        main,
+        footer {
+            max-width: var(--width);
+            margin: auto;
+            padding: 20px
+        }
+
+        h1 {
+            margin: 0
+        }
+
+        h2 {
+            color: var(--accent)
+        }
+
+        h3 {
+            margin: 0
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button,
+        a.nav {
+            border: 1px solid #aab4c3;
+            border-radius: 7px;
+            padding: 7px 12px;
+            background: var(--carte);
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: white
+        }
+
+        button:hover {
+            filter: brightness(.93)
+        }
+
+        .bar,
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        article,
+        .panel {
+            background: var(--carte);
+            border: 1px solid #aab4c3;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 12px 0
+        }
+
+        pre {
+            background: var(--code);
+            color: var(--code-texte);
+            padding: 16px;
+            border-radius: 8px;
+            overflow: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        input:not([type=color]),
+        textarea,
+        select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #aab4c3;
+            border-radius: 6px;
+            background: var(--carte)
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px
+        }
+
+        label {
+            display: block;
+            margin: 8px 0
+        }
+
+        label span {
+            display: block;
+            font-size: .85em
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px
+        }
+
+        .muted {
+            opacity: .8;
+            font-size: .85em
+        }
+
+        .desc {
+            white-space: pre-wrap
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media print {
+
+            button,
+            nav,
+            #search,
+            #settings,
+            #status {
+                display: none !important
+            }
+
+            article {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+        <div class="bar" id="toolbar"></div>
+        <p id="status" role="status" class="muted"></p>
+        <div id="settings" hidden></div><input id="search" type="search" placeholder="Rechercher une commande SQL…"
+            aria-label="Rechercher">
+        <nav id="nav"></nav>
+    </header>
+    <main id="main"></main>
+    <footer id="footer"></footer>
+    <script type="application/json"
+        id="initial">{"title": "Mon mémo SQL", "subtitle": "PostgreSQL · Base cinetoul · Fiche de révision", "noteTitle": "Ordre des clauses SQL", "noteCode": "SELECT [DISTINCT] colonnes\nFROM table\n[JOIN autre_table ON condition]\n[WHERE condition]\n[GROUP BY colonnes]\n[HAVING condition]\n[ORDER BY colonnes ASC ou DESC];", "noteText": "Les crochets indiquent des clauses facultatives : ne pas les saisir. Termine les requêtes par un point-virgule. Les textes sont entre apostrophes.", "footer": "Source : ENFiP, SQL – Interrogation des données, septembre 2026, pages 11 à 32. Exemples reformattés ; certains exemples de fonctions sont regroupés en SELECT. Les exemples adaptés sont signalés. Retour en haut", "colors": {"fond": "#f3f6fa", "texte": "#17243a", "accent": "#245caa", "carte": "#ffffff", "code": "#17243a", "code-texte": "#e8f1ff"}, "font": "system-ui", "size": 16, "width": 1000, "categories": [{"title": "1. Projection et tri", "ref": "Cours : pages 11–13", "cards": [{"title": "SELECT * / FROM", "desc": "Affiche toutes les colonnes d’une table.", "sql": "SELECT * FROM artiste;"}, {"title": "SELECT", "desc": "Affiche uniquement les colonnes demandées.", "sql": "SELECT nom, prenom FROM client;"}, {"title": "AS", "desc": "Donne un alias à une colonne. AS est facultatif.", "sql": "SELECT nom, telephone AS \"TEL Bureau\"\nFROM client;"}, {"title": "DISTINCT", "desc": "Supprime les doublons du résultat.", "sql": "SELECT DISTINCT codepostal FROM client;"}, {"title": "ORDER BY", "desc": "Trie les résultats : ASC croissant (par défaut), DESC décroissant.", "sql": "SELECT nom, prenom, date_inscrit\nFROM client\nORDER BY date_inscrit DESC;"}]}, {"title": "2. Sélection et conditions", "ref": "Cours : pages 13–15", "cards": [{"title": "WHERE", "desc": "Filtre les lignes. Comparaisons : =, \u003c>, !=, \u003c, >, \u003c=, >=.", "sql": "SELECT nom, prenom FROM client\nWHERE codepostal = '31000';"}, {"title": "IN", "desc": "Teste si une valeur appartient à une liste.", "sql": "SELECT titre FROM film\nWHERE millesime IN (2000, 2001, 2006);"}, {"title": "IS NULL / IS NOT NULL", "desc": "Teste si une valeur est absente ou renseignée.", "sql": "SELECT nom, telephone FROM client\nWHERE telephone IS NOT NULL;"}, {"title": "BETWEEN / NOT BETWEEN", "desc": "Teste un intervalle (bornes incluses) ou son complément.", "sql": "SELECT code_prix FROM prix\nWHERE dvd BETWEEN 15 AND 20;"}, {"title": "LIKE", "desc": "Recherche un motif : % représente zéro ou plusieurs caractères ; _ représente exactement un caractère.", "sql": "SELECT titre FROM film\nWHERE titre LIKE '%femme%';\n\nSELECT nom, prenom FROM client\nWHERE codepostal LIKE '31___';"}, {"title": "AND / OR", "desc": "AND exige les deux conditions ; OR au moins une. Les parenthèses permettent de les combiner.", "sql": "SELECT col FROM table\nWHERE cond1 AND (cond2 OR cond3); -- Schéma à adapter"}]}, {"title": "3. Fonctions mono-lignes", "ref": "Cours : pages 16–21", "cards": [{"title": "Calculs", "desc": "Effectue un calcul par ligne : +, -, *, /, %, ^, |/ (racine carrée). Une division entière tronque le résultat.", "sql": "SELECT code_prix, dvd / 1.2 AS \"Prix dvd HT\"\nFROM prix;"}, {"title": "ROUND", "desc": "Arrondit à un nombre de décimales donné.", "sql": "SELECT code_prix, round(dvd / 1.2, 2) AS \"Prix dvd HT\"\nFROM prix;"}, {"title": "ABS / MOD / TRUNC / POWER", "desc": "Valeur absolue, reste de division, troncature et puissance.", "sql": "SELECT abs(-15), mod(17,5), trunc(10.62,1), power(3,3);\n-- 15, 2, 10.6, 27"}, {"title": "LOWER / UPPER / INITCAP / ||", "desc": "Change la casse et concatène des chaînes.", "sql": "SELECT initcap(prenom) || ' ' || upper(nom) AS \"identité\"\nFROM client;"}, {"title": "SUBSTR / LENGTH", "desc": "Extrait une partie du texte ou compte ses caractères.", "sql": "SELECT substr('martin',1,2), substr('martin',4), length('martin');\n-- ma, tin, 6"}, {"title": "LPAD / RPAD", "desc": "Complète une chaîne à gauche ou à droite.", "sql": "SELECT lpad('martin',8,'+'), rpad('martin',8,'+');\n-- ++martin, martin++"}, {"title": "CURRENT_DATE / CURRENT_TIME / NOW()", "desc": "Renvoie la date, l’heure ou les deux (CURRENT_TIMESTAMP).", "sql": "SELECT now(), current_date, current_time, current_timestamp;"}, {"title": "EXTRACT", "desc": "Extrait une partie d’une date.", "sql": "SELECT extract(DAY FROM date_comm) AS jour,\n       extract(MONTH FROM date_comm) AS mois,\n       extract(YEAR FROM date_comm) AS annee\nFROM commande;"}, {"title": "TO_CHAR", "desc": "Convertit une date ou une heure en texte formaté.", "sql": "SELECT to_char(date_comm,'hh24:mi:ss') AS \"Heure\"\nFROM commande;"}, {"title": "COALESCE", "desc": "Renvoie la première valeur non NULL.", "sql": "SELECT nom, prenom,\n       coalesce(email, telephone, 'n.c.') AS contact\nFROM client;"}]}, {"title": "4. Fonctions de groupe", "ref": "Cours : pages 21–23", "cards": [{"title": "AVG", "desc": "Calcule la moyenne.", "sql": "SELECT AVG(duree) AS \"Durée Moyenne\" FROM film;"}, {"title": "COUNT", "desc": "COUNT(*) compte les lignes ; COUNT(colonne) compte les valeurs non NULL.", "sql": "SELECT COUNT(*) FROM client;\nSELECT COUNT(adresse) FROM client;"}, {"title": "MIN / MAX / SUM", "desc": "Calcule le minimum, le maximum ou la somme. Exemple adapté.", "sql": "SELECT MIN(duree), MAX(duree), SUM(duree) FROM film;"}, {"title": "GROUP BY", "desc": "Regroupe les lignes selon une ou plusieurs colonnes.", "sql": "SELECT codepostal, count(nom) AS \"Nbre de clients\"\nFROM client\nGROUP BY codepostal;"}, {"title": "HAVING", "desc": "Filtre les groupes après agrégation, contrairement à WHERE qui filtre les lignes.", "sql": "SELECT codepostal, count(nom) AS \"Nbre de clients\"\nFROM client\nGROUP BY codepostal\nHAVING count(nom) > 1;"}]}, {"title": "5. Jointures", "ref": "Cours : pages 24–27", "cards": [{"title": "INNER JOIN ... ON", "desc": "Relie deux tables et conserve les lignes qui correspondent.", "sql": "SELECT c.nom AS \"Nom\", c.prenom AS \"Prénom\", v.nom AS \"Ville\"\nFROM client c\nINNER JOIN ville v ON c.codepostal = v.codepostal\nORDER BY \"Nom\";"}, {"title": "Jointure norme 89", "desc": "Ancienne syntaxe : la condition de jointure figure dans WHERE. Exemple adapté.", "sql": "SELECT c.nom, v.nom AS ville\nFROM client c, ville v\nWHERE c.codepostal = v.codepostal;"}, {"title": "Auto-jointure", "desc": "Relie une table à elle-même avec deux alias distincts.", "sql": "SELECT po.titre AS \"Premier Opus\", suite.titre AS \"Suite\"\nFROM film po\nINNER JOIN film suite ON suite.film_id_precedent = po.film_id\nORDER BY \"Premier Opus\", \"Suite\";"}, {"title": "LEFT JOIN", "desc": "Conserve toutes les lignes de la table de gauche, même sans correspondance.", "sql": "SELECT cl.nom, cd.commande_id\nFROM client cl LEFT JOIN commande cd ON cl.client_id = cd.client_id\nORDER BY cl.nom, cd.commande_id;"}]}, {"title": "6. Opérateurs ensemblistes", "ref": "Cours : pages 28–29", "cards": [{"title": "UNION / UNION ALL", "desc": "Réunit deux résultats. ALL conserve les doublons.", "sql": "SELECT film_id FROM concerner\nGROUP BY film_id HAVING COUNT(*) >= 2\nUNION\nSELECT film_id FROM film WHERE millesime > 2010\nORDER BY film_id ASC;"}, {"title": "INTERSECT", "desc": "Conserve les lignes communes aux deux résultats. Exemple adapté.", "sql": "SELECT artiste_id FROM jouer\nINTERSECT\nSELECT artiste_id FROM realiser;"}, {"title": "EXCEPT", "desc": "Conserve les lignes du premier résultat absentes du second.", "sql": "SELECT artiste_id FROM jouer\nEXCEPT\nSELECT artiste_id FROM realiser;"}]}, {"title": "7. Requêtes imbriquées", "ref": "Cours : pages 29–32", "cards": [{"title": "Sous-requête mono-ligne (=)", "desc": "Utilise une sous-requête qui renvoie au plus une ligne et une colonne.", "sql": "SELECT titre AS \"Titre\" FROM film\nWHERE genre_id = (SELECT genre_id FROM film WHERE titre = 'volver')\nORDER BY titre;"}, {"title": "Sous-requête multi-lignes (IN)", "desc": "Compare une valeur à plusieurs résultats.", "sql": "SELECT titre FROM film\nWHERE code_prix IN (SELECT code_prix FROM prix WHERE streaming \u003c 1);"}, {"title": "Sous-requête avec HAVING", "desc": "Compare un agrégat à un résultat calculé séparément.", "sql": "SELECT millesime, round(AVG(duree)) AS \"Duree Moyenne des films\"\nFROM film\nGROUP BY millesime\nHAVING AVG(duree) > (SELECT AVG(duree) FROM film WHERE millesime = 2012)\nORDER BY \"Duree Moyenne des films\";"}, {"title": "Sous-requête synchronisée", "desc": "La sous-requête dépend de la ligne courante de la requête principale. Ici : clients les plus anciens de chaque ville.", "sql": "SELECT c1.nom, c1.date_inscrit, c1.codepostal\nFROM client c1\nWHERE c1.date_inscrit = (SELECT min(c2.date_inscrit)\n                         FROM client c2\n                         WHERE c2.codepostal = c1.codepostal)\nORDER BY c1.codepostal ASC;"}]}]}</script>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id), clone = x => JSON.parse(JSON.stringify(x));
+        const initial = JSON.parse($('initial').textContent); const key = 'memo-sql-editor-v2-' + hash(JSON.stringify(initial));
+        function hash(s) {let h = 0; for (let i = 0; i < s.length; i++)h = (Math.imul(31, h) + s.charCodeAt(i)) | 0; return h.toString(36)}
+        let data = clone(initial), editing = false; try {const saved = localStorage.getItem(key); if (saved) data = JSON.parse(saved)} catch (e) { }
+        function el(tag, txt, parent) {const n = document.createElement(tag); if (txt !== undefined) n.textContent = txt; if (parent) parent.append(n); return n}
+        function button(parent, txt, fn, primary = false) {const b = el('button', txt, parent); b.type = 'button'; b.onclick = fn; if (primary) b.className = 'primary'; return b}
+        function bar(parent) {const b = el('div', undefined, parent); b.className = 'bar'; return b}
+        function save() {try {localStorage.setItem(key, JSON.stringify(data)); $('status').textContent = 'Modifications enregistrées dans ce navigateur.'} catch (e) {$('status').textContent = 'Stockage local indisponible : exporte le HTML pour sauvegarder.'} }
+        function style() {for (const [k, v] of Object.entries(data.colors)) document.body.style.setProperty('--' + k, v); for (const [k, v] of Object.entries({font: data.font, size: data.size + 'px', width: data.width + 'px'})) document.body.style.setProperty('--' + k, v); document.title = data.title; $('title').textContent = data.title; $('subtitle').textContent = data.subtitle; $('footer').textContent = data.footer}
+        function field(parent, label, obj, key, type = 'text', opts) {const l = el('label', undefined, parent); el('span', label, l); const n = el(type === 'textarea' ? 'textarea' : type === 'select' ? 'select' : 'input', undefined, l); if (type === 'select') {for (const v of opts) {const o = el('option', v, n); o.value = v} } else if (type !== 'textarea') n.type = type; if (type === 'number') {n.min = opts[0]; n.max = opts[1]} n.value = obj[key]; n.oninput = () => {if (type === 'number') {if (!n.value || !n.checkValidity()) return; obj[key] = Number(n.value)} else obj[key] = n.value; save(); style()}; return n}
+        function move(arr, i, delta) {const j = i + delta; if (j < 0 || j >= arr.length) return;[arr[i], arr[j]] = [arr[j], arr[i]]; save(); render()}
+        function remove(arr, i) {if (confirm('Supprimer cet élément ?')) {arr.splice(i, 1); save(); render()} }
+        function download(name, content, type) {const url = URL.createObjectURL(new Blob([content], {type})); const a = el('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)}
+        function buildHTML() {const doc = document.documentElement.cloneNode(true); doc.querySelectorAll('dialog').forEach(n => n.remove()); doc.querySelector('#initial').textContent = JSON.stringify(data).replace(/</g, '\\u003c'); for (const id of ['toolbar', 'settings', 'nav', 'main', 'status']) doc.querySelector('#' + id).replaceChildren(); doc.querySelector('#settings').hidden = true; doc.querySelector('#search').hidden = false; doc.querySelector('#search').removeAttribute('value'); return '<!doctype html>\n' + doc.outerHTML}
+        function exportHTML() {download('index.html', buildHTML(), 'text/html;charset=utf-8')}
+        let githubBusy = false;
+        function publishGitHub() {if (githubBusy) return; const d = el('dialog', undefined, document.body); d.style.cssText = 'max-width: min(480px, 90vw); width: 90%; padding: 24px; border: 1px solid #aaa; border-radius: 12px; color: #17243a; background: white'; el('h2', 'Publier sur GitHub', d); el('p', 'Le jeton est utilisé uniquement pour cette publication. Ne le partage jamais.', d); const config = {repo: '', branch: 'main', path: 'index.html', token: ''}; try {Object.assign(config, JSON.parse(localStorage.getItem('memo-github-config') || '{}'))} catch (e) { } const inputs = {}; for (const [k, l] of Object.entries({repo: 'Dépôt (utilisateur/nom-du-depot)', branch: 'Branche', path: 'Chemin du fichier', token: 'Jeton GitHub (Contents : lecture et écriture)'})) {const label = el('label', l, d); const input = el('input', undefined, label); input.type = k === 'token' ? 'password' : 'text'; input.autocomplete = 'off'; input.value = k === 'token' ? '' : config[k]; inputs[k] = input} const msg = el('p', '', d); msg.setAttribute('role', 'status'); const controls = bar(d); const close = button(controls, 'Annuler', () => d.close()); const send = button(controls, 'Publier', async () => {if (githubBusy) return; const repo = inputs.repo.value.trim(), branch = inputs.branch.value.trim(), path = inputs.path.value.trim(), token = inputs.token.value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !branch || !path || !token) {msg.textContent = 'Renseigne tous les champs.'; return } githubBusy = true; send.disabled = close.disabled = true; try {const url = 'https://api.github.com/repos/' + repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/'); const headers = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}; msg.textContent = 'Vérification du fichier distant…'; const r = await fetch(url + '?ref=' + encodeURIComponent(branch), {headers, cache: 'no-store'}); let sha; if (r.ok) {const remote = await r.json(); sha = remote.sha; if (!sha || remote.type !== 'file') throw Error('Le chemin ne désigne pas un fichier.'); if (!confirm('Remplacer ' + repo + '/' + path + ' sur ' + branch + ' ? Les modifications distantes seront remplacées.')) {msg.textContent = 'Publication annulée.'; return } } else if (r.status === 404) {if (!confirm('Fichier introuvable. Tenter de le créer ?')) return } else throw Error('GitHub : HTTP ' + r.status); const bytes = new TextEncoder().encode(buildHTML()); let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte); const body = {message: 'Mise à jour du mémo SQL', content: btoa(binary), branch}; if (sha) body.sha = sha; const w = await fetch(url, {method: 'PUT', headers: {...headers, 'Content-Type': 'application/json'}, body: JSON.stringify(body)}); if (!w.ok) {const err = await w.json().catch(() => ({})); throw Error('HTTP ' + w.status + ' : ' + (err.message || 'Publication refusée'))} try {localStorage.setItem('memo-github-config', JSON.stringify({repo, branch, path}))} catch (e) { } inputs.token.value = ''; msg.textContent = 'Publication réussie ! GitHub Pages peut prendre quelques minutes pour se mettre à jour.'; $('status').textContent = msg.textContent; close.textContent = 'Fermer'} catch (e) {msg.textContent = 'Échec : ' + e.message + ' — vérifie le dépôt, la branche et les droits du jeton.'} finally {githubBusy = false; send.disabled = close.disabled = false} }, true); d.addEventListener('cancel', e => {if (githubBusy) e.preventDefault()}); d.addEventListener('close', () => {inputs.token.value = ''; d.remove()}); d.showModal()}
+        async function copy(sql, b) {try {await navigator.clipboard.writeText(sql)} catch (e) {const t = el('textarea', undefined, document.body); t.value = sql; t.select(); const ok = document.execCommand('copy'); t.remove(); if (!ok) {alert('Sélectionne le code pour le copier.'); return } } b.textContent = 'Copié !'; setTimeout(() => b.textContent = 'Copier le SQL', 1200)}
+        function render() {
+            style(); const toolbar = $('toolbar'); toolbar.replaceChildren(); button(toolbar, editing ? 'Terminer les modifications' : 'Personnaliser le site', () => {editing = !editing; $('search').value = ''; render()}, true); button(toolbar, 'Exporter le site HTML', exportHTML); button(toolbar, 'Publier sur GitHub', publishGitHub, true); button(toolbar, 'Imprimer', () => window.print()); const settings = $('settings'); settings.replaceChildren(); settings.hidden = !editing; $('search').hidden = editing; if (editing) {settings.className = 'panel'; el('h2', 'Personnalisation', settings); field(settings, 'Titre', data, 'title'); field(settings, 'Sous-titre', data, 'subtitle'); field(settings, 'Pied de page', data, 'footer', 'textarea'); const g = el('div', undefined, settings); g.className = 'grid'; for (const [k, l] of Object.entries({fond: 'Fond', texte: 'Texte', accent: 'Accent', carte: 'Fiches', code: 'Fond SQL', 'code-texte': 'Texte SQL'})) field(g, l, data.colors, k, 'color'); field(g, 'Police', data, 'font', 'select', ['system-ui', 'Arial', 'Verdana', 'Georgia', 'monospace']); field(g, 'Taille du texte (px)', data, 'size', 'number', [12, 28]); field(g, 'Largeur (px)', data, 'width', 'number', [500, 1800]); button(settings, 'Réinitialiser cette version', () => {if (confirm('Effacer les modifications locales ?')) {data = clone(initial); save(); render()} })}
+            const main = $('main'), nav = $('nav'); main.replaceChildren(); nav.replaceChildren(); const q = $('search').value.toLowerCase().trim(); if (!q) {const note = el('div', undefined, main); note.className = 'panel'; if (editing) {field(note, 'Titre du rappel', data, 'noteTitle'); field(note, 'Code du rappel', data, 'noteCode', 'textarea'); field(note, 'Texte du rappel', data, 'noteText', 'textarea')} else if (data.noteTitle || data.noteCode || data.noteText) {el('strong', data.noteTitle, note); el('pre', data.noteCode, note); el('div', data.noteText, note)} else note.remove()}
+            let count = 0; data.categories.forEach((cat, i) => {const cards = cat.cards.map((c, j) => ({c, j})).filter(({c}) => editing || [cat.title, c.title, c.desc, c.sql].join(' ').toLowerCase().includes(q)); if (q && !cards.length) return; const a = el('a', cat.title, nav); a.className = 'nav'; a.href = '#cat-' + i; const sec = el('section', undefined, main); sec.id = 'cat-' + i; if (editing) {field(sec, 'Nom de catégorie', cat, 'title'); field(sec, 'Référence / pages', cat, 'ref'); const b = bar(sec); button(b, '↑ Catégorie', () => move(data.categories, i, -1)); button(b, '↓ Catégorie', () => move(data.categories, i, 1)); button(b, 'Supprimer la catégorie', () => remove(data.categories, i))} else {el('h2', cat.title, sec); el('small', cat.ref, sec)} cards.forEach(({c, j}) => {count++; const art = el('article', undefined, sec); if (editing) {field(art, 'Commande', c, 'title'); field(art, 'Description', c, 'desc', 'textarea'); field(art, 'Exemple SQL', c, 'sql', 'textarea'); const b = bar(art); button(b, '↑', () => move(cat.cards, j, -1)); button(b, '↓', () => move(cat.cards, j, 1)); button(b, 'Dupliquer', () => {cat.cards.splice(j + 1, 0, clone(c)); save(); render()}); button(b, 'Supprimer', () => remove(cat.cards, j)); const l = el('label', 'Déplacer vers une autre catégorie', art); const sel = el('select', undefined, l); el('option', 'Choisir…', sel).value = ''; data.categories.forEach((other, k) => {if (k !== i) el('option', other.title, sel).value = k}); sel.onchange = () => {if (sel.value === '') return; data.categories[Number(sel.value)].cards.push(cat.cards.splice(j, 1)[0]); save(); render()}} else {el('h3', c.title, art); el('p', c.desc, art).className = 'desc'; el('code', c.sql, el('pre', undefined, art)); const b = button(art, 'Copier le SQL', () => copy(c.sql, b))} }); if (editing) button(sec, '+ Ajouter une fiche', () => {cat.cards.push({title: 'Nouvelle commande', desc: 'Description', sql: 'SELECT ...;'}); save(); render()})}); if (editing) button(main, '+ Ajouter une catégorie', () => {data.categories.push({title: 'Nouvelle catégorie', ref: '', cards: []}); save(); render()}, true); else if (!count) el('p', 'Aucun résultat.', main)
+        }
+        $('search').oninput = render; render();
+    </script>
+</body>
+
+</html>
